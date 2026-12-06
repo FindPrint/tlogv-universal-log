@@ -1,0 +1,90 @@
+{
+  "v8113_version": "v8.11.3-universal-agents",
+  "v8120_version": "v8.12.0-universal-agents",
+  "fix5a_ising_L64_multivariate": {
+    "onsager_Tc": 2.269185314213022,
+    "v8113_idx": 8,
+    "v8113_T0": 1.6721518987341772,
+    "v8113_abs_err": 0.5970334154788448,
+    "v8113_verdict": "rejected_autocorrelated_null",
+    "v8120_idx": 39,
+    "v8120_T0": 2.339240506329114,
+    "v8120_abs_err": 0.0700551921160919,
+    "v8120_verdict": "rejected_autocorrelated_null",
+    "v8120_variance_floor_ratio": 0.1
+  },
+  "fix3_ckdtree_levina_bickel_brca_n976": {
+    "n_points": 976,
+    "v8113_value": 3.3324462909400414,
+    "v8120_value": 3.3324462909400414,
+    "max_abs_diff": 0.0,
+    "v8113_ms": 57.567,
+    "v8120_ms": 6.254,
+    "speedup_x": 9.2
+  },
+  "fix5b_theorem2_folding_diagnostic": {
+    "ising64_temperature_monotone": {
+      "folding_risk": false,
+      "risk_level": "low",
+      "spearman_vs_input_order": 1.0,
+      "raw_lag1_autocorr": 1.0,
+      "interior_peak_prominence": 0.0,
+      "predicted_fold_boundary_c_star": null
+    },
+    "ising64_susceptibility_unimodal": {
+      "folding_risk": true,
+      "risk_level": "high",
+      "spearman_vs_input_order": 0.5331,
+      "raw_lag1_autocorr": 0.9034,
+      "interior_peak_prominence": 0.9873,
+      "predicted_fold_boundary_c_star": 1.0009667656007877
+    },
+    "ising64_heat_capacity_unimodal": {
+      "folding_risk": true,
+      "risk_level": "high",
+      "spearman_vs_input_order": 0.0521,
+      "raw_lag1_autocorr": 0.948,
+      "interior_peak_prominence": 0.921,
+      "predicted_fold_boundary_c_star": 0.3464143812951903
+    },
+    "tfim12_transverse_field_monotone": {
+      "folding_risk": false,
+      "risk_level": "low",
+      "spearman_vs_input_order": 1.0,
+      "raw_lag1_autocorr": 1.0,
+      "interior_peak_prominence": 0.0,
+      "predicted_fold_boundary_c_star": null
+    },
+    "tfim12_fidelity_susc_unimodal": {
+      "folding_risk": true,
+      "risk_level": "moderate",
+      "spearman_vs_input_order": -0.7828,
+      "raw_lag1_autocorr": 0.9897,
+      "interior_peak_prominence": 0.826,
+      "predicted_fold_boundary_c_star": 0.06313131508631388
+    },
+    "tfim12_concurrence_unimodal": {
+      "folding_risk": true,
+      "risk_level": "high",
+      "spearman_vs_input_order": 0.532,
+      "raw_lag1_autocorr": 0.9983,
+      "interior_peak_prominence": 0.3131,
+      "predicted_fold_boundary_c_star": 0.17463809558151158
+    }
+  },
+  "fix1_fix4_ising_L64_tension_grammar": {
+    "v8113_n_pair_rotations": 42,
+    "v8120_n_pair_rotations": 56,
+    "v8113_includes_control_as_target": false,
+    "v8120_includes_control_as_target": true,
+    "overlapping_pairs_compared": 42,
+    "verdict_disagreements_due_to_v8113_static_bug": 28,
+    "verdict_disagreement_rate": 0.6667,
+    "v8120_confirmatory_maxT_sig_pairs": 35
+  },
+  "fix6b_active_agents_and_limits": {
+    "n_estimators_registered": 29,
+    "danco_finite_on_brca": true,
+    "describe_limits_reports_0_stubs": true
+  }
+}

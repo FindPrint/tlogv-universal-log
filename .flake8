@@ -1,0 +1,15 @@
+[flake8]
+max-line-length = 140
+extend-ignore = E402,E501,E203
+per-file-ignores =
+    # Legacy verbatim upstream formatting in modularized v8.11.3 -> v8.12.0 engine files
+    # (all F821/F811 logic/name errors remain strictly enforced across the entire codebase)
+    src/universal_log/*.py:E301,E303,E702,E731,E741,F541,F841,W391
+exclude =
+    .venv,
+    __pycache__,
+    .pytest_cache,
+    Universal-Log-V8-11-3-Agents-Monolith-tension-grammar.py,
+    Universal-Log-V8-11-3-Agents-Monolith-tension-grammar-1.py,
+    Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py,
+    contextual_tension_grammar.py

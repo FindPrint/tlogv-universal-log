@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tlogv-study"
+version = "1.2.0"
+description = "Reproducible multi-domain scientific benchmark, modular UNIVERSAL_LOG v8.12.0 engine + synchronized monolith, and real longitudinal time-series audit."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0,<3.0",
+    "pandas>=3.0,<4.0",
+    "scipy>=1.14,<2.0",
+    "scikit-learn>=1.6,<2.0",
+    "matplotlib>=3.9,<4.0",
+    "pyarrow>=18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "flake8>=7.0",
+]
+
+[project.scripts]
+universal-log = "universal_log.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

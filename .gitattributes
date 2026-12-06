@@ -1,0 +1,20 @@
+* text=auto
+# Enforce consistent LF on editable source & documentation files
+src/**/*.py text eol=lf
+scripts/*.py text eol=lf
+tests/*.py text eol=lf
+Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.cff text eol=lf
+
+# Preserve exact byte-for-byte SHA-256 integrity across Windows & Linux CI
+data/** binary
+results/** binary
+Universal-Log-V8-11-3-Agents-Monolith-tension-grammar.py binary
+Universal-Log-V8-11-3-Agents-Monolith-tension-grammar-1.py binary
+contextual_tension_grammar.py binary
+*.png binary
+*.parquet binary

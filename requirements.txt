@@ -1,0 +1,10 @@
+# Lean direct runtime & test dependencies for tlogv-study v1.1.0
+# Strictly matches pyproject.toml (zero unused host-venv packages such as
+# seaborn, ruptures, openpyxl, jupyter, or legacy universal-log-ts==8.0.0).
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pyarrow==26.0.1
+pytest==9.2.0

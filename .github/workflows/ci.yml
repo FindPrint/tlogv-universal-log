@@ -1,0 +1,29 @@
+name: TLogV & UNIVERSAL_LOG v8.12.0 Scientific Integrity CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-sync-and-test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install lean direct dependencies + flake8
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt flake8
+      - name: Verify root v8.12.0 monolith is byte-for-byte in sync with src/universal_log/
+        run: python scripts/build_monolith.py --check
+      - name: Lint project packages, scripts, and tests
+        run: flake8 src/ scripts/ tests/
+      - name: Run physics, combinatorics, SHA-256, contract & v8.12.0 parity test suite
+        run: pytest -v tests/

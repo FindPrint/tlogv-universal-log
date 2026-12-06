@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "TLogV & UNIVERSAL_LOG v8.12.0: Reproducible Multi-Domain Audit, Modular Engine & Real Longitudinal Benchmark"
+message: "If you use this software, benchmark datasets, or audit methodology, please cite this repository."
+type: software
+authors:
+  - family-names: Drasse-Ménard
+    given-names: Zackary
+    affiliation: FindPrint
+version: "1.2.0"
+date-released: "2026-12-06"
+license: MIT
+keywords:
+  - regime-transition-detection
+  - falsification-first
+  - ising-model
+  - transverse-field-ising-model
+  - contextual-tension-grammar
+  - iaaft-surrogates
+  - longitudinal-time-series
+  - reproducible-science
+abstract: >-
+  Reproducible multi-domain scientific benchmark and methodological audit of
+  UNIVERSAL_LOG (frozen v8.11.3 baseline and upgraded modular/monolith v8.12.0)
+  across Classical 2D Ising, Quantum 1D TFIM, real cross-sectional TCGA/WDBC
+  oncology cohorts, real longitudinal multivariate time series (Earth system,
+  neurophysiology EEG, epidemiological surveillance), and matched H0 negative
+  controls under exhaustive Control x Target rotation and bidirectional flux
+  ablation.

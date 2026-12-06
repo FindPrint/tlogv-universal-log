@@ -1,0 +1,28 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional local temporary scratch files
+_tmp_*/
+*.tmp
+
+# Note on scientific artifacts:
+# data/raw/ and results/ are tracked locally for offline cryptographic reproducibility.
+# Uncomment the lines below if archiving large raw snapshots/tables externally (e.g., Zenodo):
+# data/raw/*.json
+# results/tables/*.parquet

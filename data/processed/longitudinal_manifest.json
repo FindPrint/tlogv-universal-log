@@ -1,0 +1,159 @@
+{
+  "generated_utc": "2026-12-06T17:58:38.336320+00:00",
+  "version": "1.2.0-longitudinal",
+  "systems": {
+    "longitudinal_climate_earth_system": {
+      "domain": "longitudinal_geophysics",
+      "control": "year_decimal",
+      "standard_fluxes": [
+        "year_decimal",
+        "co2_mlo_ppm",
+        "ch4_global_ppb",
+        "temp_anomaly_global_c",
+        "sunspot_number_silso"
+      ],
+      "uncommon_fluxes": [
+        "enso_oni_anomaly_c",
+        "nh_sh_arctic_amplification_c",
+        "co2_yoy_growth_ppm"
+      ],
+      "n_rows": 168,
+      "n_cols": 8,
+      "processed_csv": "data\\processed\\longitudinal_climate_earth_system.csv",
+      "processed_sha256": "f72e9d9881d9731ceffb8863230d45c1a90da7f86adb8420f78b2ebe8d1c679d",
+      "diagnostics_csv": "data\\processed\\longitudinal_climate_earth_system_diagnostics.csv",
+      "raw_sources": [
+        {
+          "file": "raw\\longitudinal\\noaa_co2_mm_mlo.csv",
+          "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+          "bytes": 38821,
+          "sha256": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16"
+        },
+        {
+          "file": "raw\\longitudinal\\noaa_ch4_mm_gl.csv",
+          "url": "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv",
+          "bytes": 24069,
+          "sha256": "99218fb2f7076a93bef01dc7ef3c95aac14d774ca14bbd3b7b1fc5cc07a61dac"
+        },
+        {
+          "file": "raw\\longitudinal\\nasa_gistemp_GLB.csv",
+          "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+          "bytes": 12887,
+          "sha256": "a7b1939db2e7e484c798e925e0f07f8184356c52ac0e7ce264adcd0f25e81253"
+        },
+        {
+          "file": "raw\\longitudinal\\nasa_gistemp_NH.csv",
+          "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/NH.Ts+dSST.csv",
+          "bytes": 12941,
+          "sha256": "145038f1680872e87a5441f1ca3a554c56a8bc1a1f8a429cf25104c72ff2f327"
+        },
+        {
+          "file": "raw\\longitudinal\\nasa_gistemp_SH.csv",
+          "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/SH.Ts+dSST.csv",
+          "bytes": 12871,
+          "sha256": "64f83c63d7efceb3e9b89a7b4d1a74cc9439df748c8b1034980c562e880c5e7a"
+        },
+        {
+          "file": "raw\\longitudinal\\silso_sunspot_monthly.csv",
+          "url": "https://www.sidc.be/SILSO/DATA/SN_m_tot_V2.0.csv",
+          "bytes": 126730,
+          "sha256": "89f7a2e6044d4b5f50d1d5fad1a0987d971b3bef5861b8244586319d5bfc1e79"
+        },
+        {
+          "file": "raw\\longitudinal\\noaa_oni.data",
+          "url": "https://psl.noaa.gov/data/correlation/oni.data",
+          "bytes": 6705,
+          "sha256": "1905bedfa3bf25b1d851629fac32797fa5882610cb13f8b1da5b5f71b0a0b23e"
+        }
+      ]
+    },
+    "longitudinal_eeg_neurophysiology": {
+      "domain": "longitudinal_neurophysiology",
+      "control": "time_sec",
+      "standard_fluxes": [
+        "time_sec",
+        "eeg_O1_occipital",
+        "eeg_O2_occipital",
+        "eeg_F3_frontal",
+        "eeg_F4_frontal"
+      ],
+      "uncommon_fluxes": [
+        "occipital_frontal_gradient",
+        "interhemispheric_asym_O1_O2",
+        "spatial_dispersion_14ch"
+      ],
+      "n_rows": 180,
+      "n_cols": 8,
+      "processed_csv": "data\\processed\\longitudinal_eeg_neurophysiology.csv",
+      "processed_sha256": "d59549e027e610e82cda3ce1376e1a25606bad4a481f56f5d586d6f002fa933b",
+      "diagnostics_csv": "data\\processed\\longitudinal_eeg_neurophysiology_diagnostics.csv",
+      "raw_sources": [
+        {
+          "file": "raw\\longitudinal\\uci_eeg_eye_state.arff",
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00264/EEG%20Eye%20State.arff",
+          "bytes": 1696428,
+          "sha256": "e6eccba033d8ce56d38d2f0cca2087356705425a5a2ddbb1012ef3b892bd5a4b"
+        }
+      ]
+    },
+    "longitudinal_epi_icu_usa": {
+      "domain": "longitudinal_epidemiology",
+      "control": "week_index",
+      "standard_fluxes": [
+        "week_index",
+        "new_cases_per_million",
+        "hosp_patients_per_million",
+        "icu_patients_per_million",
+        "new_deaths_per_million"
+      ],
+      "uncommon_fluxes": [
+        "icu_to_hosp_severity_ratio",
+        "case_fatality_ratio_proxy",
+        "log_growth_velocity"
+      ],
+      "n_rows": 143,
+      "n_cols": 8,
+      "processed_csv": "data\\processed\\longitudinal_epi_icu_usa.csv",
+      "processed_sha256": "d64a8a4cf8b44c821945f8e387b1a44e8a13d9040864ea8e705cff2b5f3d3d50",
+      "diagnostics_csv": "data\\processed\\longitudinal_epi_icu_usa_diagnostics.csv",
+      "raw_sources": [
+        {
+          "file": "raw\\longitudinal\\owid_covid_usa_raw.csv",
+          "url": "https://catalog.ourworldindata.org/garden/covid/latest/compact/compact.csv",
+          "filter": "country == 'United States'",
+          "bytes": 115339,
+          "sha256": "4d22eabf8aa6a91cca6d476115ae8223ead4f936772c494ce3ea6dde0d31ab25"
+        }
+      ]
+    },
+    "longitudinal_null_ar1_n150": {
+      "domain": "longitudinal_null_h0",
+      "control": "time_idx",
+      "standard_fluxes": [
+        "time_idx",
+        "ar1_std_1",
+        "ar1_std_2",
+        "ar1_std_3",
+        "ar1_std_4"
+      ],
+      "uncommon_fluxes": [
+        "ar1_unc_1",
+        "ar1_unc_2",
+        "ar1_unc_3"
+      ],
+      "n_rows": 150,
+      "n_cols": 8,
+      "processed_csv": "data\\processed\\longitudinal_null_ar1_n150.csv",
+      "processed_sha256": "b9274afff47328cd29c0b4b2e39d713c9e70241d6e06941957745a7ca71b63bc",
+      "diagnostics_csv": "data\\processed\\longitudinal_null_ar1_n150_diagnostics.csv",
+      "raw_sources": [
+        {
+          "file": "synthetic_stationary_ar1_control",
+          "generator": "Cholesky multivariate AR(1), phi=0.78, rho=0.45, n=150, seed=4200",
+          "bytes": 0,
+          "sha256": "synthetic"
+        }
+      ]
+    }
+  }
+}

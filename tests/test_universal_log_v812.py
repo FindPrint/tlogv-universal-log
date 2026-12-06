@@ -18,9 +18,9 @@ import numpy as np
 import pandas as pd
 
 import universal_log
-from scripts.build_monolith import OUTPUT_MONOLITH, compile_monolith_text
 
 ROOT = Path(__file__).resolve().parents[1]
+BUILD_MONOLITH_SCRIPT = ROOT / "scripts" / "build_monolith.py"
 FROZEN_V8113 = ROOT / "Universal-Log-V8-11-3-Agents-Monolith-tension-grammar.py"
 FROZEN_V8113_SHA256 = "6d1b7b6c0729aeec2e7b03f4dce81d74bbd1ba3830fae6926b921d66ca2271e6"
 
@@ -45,16 +45,18 @@ def test_frozen_v8113_baseline_untouched() -> None:
 
 def test_root_v8120_monolith_synchronized_byte_for_byte() -> None:
     """Root v8.12.0 monolith matches deterministic compilation of src/universal_log/."""
-    assert OUTPUT_MONOLITH.exists()
-    compiled_text, mod_hashes = compile_monolith_text()
+    bm = _load_module_from_path(BUILD_MONOLITH_SCRIPT, "_build_monolith_test_mod")
+    assert bm.OUTPUT_MONOLITH.exists()
+    compiled_text, mod_hashes = bm.compile_monolith_text()
     assert len(mod_hashes) == 21
-    existing_norm = OUTPUT_MONOLITH.read_text(encoding="utf-8").replace("\r\n", "\n")
+    existing_norm = bm.OUTPUT_MONOLITH.read_text(encoding="utf-8").replace("\r\n", "\n")
     assert existing_norm == compiled_text
 
 
 def test_package_vs_root_monolith_functional_parity(tmp_path: Path) -> None:
     """Modular universal_log package and standalone root v8.12.0 monolith give identical outputs."""
-    mono = _load_module_from_path(OUTPUT_MONOLITH, "_universal_log_v812_monolith_test")
+    bm = _load_module_from_path(BUILD_MONOLITH_SCRIPT, "_build_monolith_test_mod")
+    mono = _load_module_from_path(bm.OUTPUT_MONOLITH, "_universal_log_v812_monolith_test")
     assert mono.VERSION == universal_log.VERSION == "v8.12.0-universal-agents"
 
     rng = np.random.default_rng(77)

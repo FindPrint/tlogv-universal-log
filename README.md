@@ -68,7 +68,7 @@ TLogV/
 
 ## Principes Épistémologiques & Non-Revendications (Principe P8)
 
-- **Séparation stricte Confirmatoire / Exploratoire** : les lois exactes d'Ising/TFIM, les contrôles négatifs $H_0$, le Théorème 1 (résolution BH-FDR), le Théorème 2 (repliement de branche) et les 6 correctifs `v8.12.0` constituent le volet confirmatoire ; les cohortes oncologiques transversales (TCGA/WDBC) et les correspondances calendaires longitudinales sont strictement **observationnelles, associatives et génératrices d'hypothèses**.
+- **Séparation stricte Confirmatoire / Exploratoire** : les lois exactes d'Ising/TFIM, les contrôles négatifs $H_0$, le Théorème 1 (résolution BH-FDR), le Théorème 2 (repliement de branche) et les 6 correctifs `v8.12.0` constituent le volet confirmatoire ; les cohortes oncologiques transversales (TCGA/WDBC) et les correspondances calendaires longitudinales sont strictement **observationnelles, associatives et génératrices d'hypothèses**. Note : le seuil confirmatoire intra-couple $\alpha = 0,03$ est le seuil natif historique d'`UNIVERSAL_LOG` (`v8.9.5+`), calibré pour que le nombre minimal admissible de substituts rapides $M=33$ satisfasse $(M+1)\alpha = 34 \times 0,03 = 1,02 \ge 1$ ($p_{\min} = 1/34 \le 0,03$), conservé identique à $M=99$ et $M=199$ pour garantir la comparabilité inter-versions.
 - **Aucune inférence causale ni diagnostique** : `UNIVERSAL_LOG` détecte et falsifie des ruptures statistiques et des structures non-linéaires conditionnelles ; aucun verdict (même Grade A ou $q_{\text{BH}} \le 0,05$) ne constitue une preuve causale, un mécanisme biologique démontré ou un outil diagnostique clinique.
 - **Transparence complète des résultats négatifs et limites** : les absences de signal (`TCGA-LUAD`, `null_gaussian`, `longitudinal_null_ar1_n150` en Couches A/B/FDR), la fragilité aux ex-aequo (9/13 paires quantifiées en oncologie), et la sensibilité de bord de l'agent `Katz` sous IAAFT circulaire sur séries fortement autocorrélées ($\phi = 0,78$) sont intégralement rapportés et quantifiés.
 
@@ -79,6 +79,7 @@ TLogV/
 ```bash
 # Linux / macOS
 pip install -r requirements.txt flake8
+pip install --no-deps -e .                        # Installe universal_log et tlogv_study en mode édition
 python scripts/build_monolith.py --check          # Vérification de parité octet-pour-octet du monolithe racine
 flake8 src/ scripts/ tests/                       # 0 erreur de lint
 pytest -v tests/                                  # 18/18 tests d'intégrité, physique, SHA-256 & parité v8.12.0
@@ -89,8 +90,11 @@ python scripts/06_run_longitudinal_v812.py        # Validation comparative v8.12
 
 ```powershell
 # Windows (PowerShell)
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt flake8
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
 .\.venv\Scripts\python.exe scripts\build_monolith.py --check
 .\.venv\Scripts\flake8.exe src/ scripts/ tests/
-.\.venv\Scripts\python.exe -m pytest -v tests/
+.\.venv\Scripts\pytest.exe -v tests/
+.\.venv\Scripts\python.exe -m universal_log --self-test
 .\.venv\Scripts\python.exe Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py --self-test
 ```

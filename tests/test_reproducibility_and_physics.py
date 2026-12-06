@@ -112,7 +112,7 @@ def test_zero_undeclared_dependencies_and_monolith_contract():
     validate_monolith_contract(ulog)
     allowed_third_party = {"matplotlib", "numpy", "pandas", "pytest", "scipy", "sklearn"}
     optional_guarded_engine = {"ripser", "threadpoolctl"}
-    local_packages = {"tlogv_study", "universal_log", "scripts"}
+    local_packages = {"tlogv_study", "universal_log"}
     stdlib = set(sys.stdlib_module_names) | {"__future__"}
     for folder in ("src", "scripts", "tests"):
         for p in (ROOT / folder).rglob("*.py"):

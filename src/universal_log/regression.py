@@ -1145,6 +1145,32 @@ def run_regression_tests() -> Dict[str, Any]:
             f"fold={res.get('control_folding_diagnostic', {}).get('risk_level')} tie={res.get('tie_order_diagnostic', {}).get('tie_order_risk')}",
         )
 
+        # v8.13.0 non-regression checks (C7 Katz circular-IAAFT boundary guard on autocorrelated series)
+        rng_v13 = np.random.default_rng(8130)
+        ar1_v13 = np.zeros(160, dtype=float)
+        for _i13 in range(1, 160):
+            ar1_v13[_i13] = 0.85 * ar1_v13[_i13 - 1] + rng_v13.normal()
+        hv_ar1_v13 = orch_test.analyze(ar1_v13, n_surrogates=33, surrogate_mode="iaaft", seed=42)
+        _check(
+            "v8.13.0 auto-excludes boundary-sensitive Katz in MaxT when |Autocorr1| > 0.50 while keeping descriptive Katz",
+            hv_ar1_v13.lag1_autocorr is not None
+            and abs(hv_ar1_v13.lag1_autocorr) > 0.50
+            and "Katz" in (hv_ar1_v13.maxT_boundary_excluded_agents or [])
+            and "Katz" not in (hv_ar1_v13.p_maxT_by_agent or {})
+            and math.isfinite(hv_ar1_v13.results["Katz"].value),
+            f"acf1={hv_ar1_v13.lag1_autocorr:.3f} excl={hv_ar1_v13.maxT_boundary_excluded_agents}",
+        )
+        wn_v13 = rng_v13.normal(size=160)
+        hv_wn_v13 = orch_test.analyze(wn_v13, n_surrogates=33, surrogate_mode="iaaft", seed=42)
+        _check(
+            "v8.13.0 retains Katz in MaxT on weakly autocorrelated series (|Autocorr1| <= 0.50)",
+            hv_wn_v13.lag1_autocorr is not None
+            and abs(hv_wn_v13.lag1_autocorr) <= 0.50
+            and (hv_wn_v13.maxT_boundary_excluded_agents or []) == []
+            and "Katz" in (hv_wn_v13.p_maxT_by_agent or {}),
+            f"acf1={hv_wn_v13.lag1_autocorr:.3f} excl={hv_wn_v13.maxT_boundary_excluded_agents}",
+        )
+
         ok_all = all(c["passed"] for c in checks)
         print(
             f"[REGRESSION] {'ALL PASSED' if ok_all else 'FAILED'}: "

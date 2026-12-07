@@ -54,10 +54,10 @@ def test_root_v8120_monolith_synchronized_byte_for_byte() -> None:
 
 
 def test_package_vs_root_monolith_functional_parity(tmp_path: Path) -> None:
-    """Modular universal_log package and standalone root v8.12.0 monolith give identical outputs."""
+    """Modular universal_log package and standalone root v8.13.0 monolith give identical outputs."""
     bm = _load_module_from_path(BUILD_MONOLITH_SCRIPT, "_build_monolith_test_mod")
-    mono = _load_module_from_path(bm.OUTPUT_MONOLITH, "_universal_log_v812_monolith_test")
-    assert mono.VERSION == universal_log.VERSION == "v8.12.0-universal-agents"
+    mono = _load_module_from_path(bm.OUTPUT_MONOLITH, "_universal_log_v813_monolith_test")
+    assert mono.VERSION == universal_log.VERSION == "v8.13.0-universal-agents"
 
     rng = np.random.default_rng(77)
     x = np.linspace(0.0, 10.0, 80)
@@ -253,3 +253,55 @@ def test_longitudinal_v812_datasets_and_audit_integrity() -> None:
     assert len(df_b) == 348 and int(df_b["p_surr"].notna().sum()) == 348
     assert len(df_c) == 468
     assert (ROOT / "results" / "figures" / "fig09_v812_longitudinal_benchmark.png").exists()
+
+
+def test_fix7_v813_katz_autocorrelation_boundary_guard() -> None:
+    """v8.13.0 (C7): auto-excludes Katz from MaxT when |Autocorr1| > 0.50 under circular IAAFT."""
+    rng = np.random.default_rng(813)
+    ar1 = np.zeros(160, dtype=float)
+    for i in range(1, 160):
+        ar1[i] = 0.85 * ar1[i - 1] + rng.normal()
+    wn = rng.normal(size=160)
+
+    orch = universal_log.MultiAgentOrchestrator(max_workers=1)
+    hv_ar1 = orch.analyze(ar1, n_surrogates=33, surrogate_mode="iaaft", seed=42)
+    hv_wn = orch.analyze(wn, n_surrogates=33, surrogate_mode="iaaft", seed=42)
+
+    assert hv_ar1.lag1_autocorr is not None and abs(hv_ar1.lag1_autocorr) > 0.50
+    assert "Katz" in (hv_ar1.maxT_boundary_excluded_agents or [])
+    assert "Katz" not in (hv_ar1.p_maxT_by_agent or {})
+    assert math.isfinite(hv_ar1.results["Katz"].value)
+
+    assert hv_wn.lag1_autocorr is not None and abs(hv_wn.lag1_autocorr) <= 0.50
+    assert (hv_wn.maxT_boundary_excluded_agents or []) == []
+    assert "Katz" in (hv_wn.p_maxT_by_agent or {})
+
+    # Explicit override exclude_boundary_sensitive=False restores v8.12.0 behavior
+    hv_ar1_forced = orch.analyze(ar1, n_surrogates=33, surrogate_mode="iaaft", seed=42, exclude_boundary_sensitive=False)
+    assert (hv_ar1_forced.maxT_boundary_excluded_agents or []) == []
+    assert "Katz" in (hv_ar1_forced.p_maxT_by_agent or {})
+
+
+def test_v813_paired_audit_and_paper_artifacts() -> None:
+    """Verify v8.13.0 paired M=199 Katz audit artifacts, Figure 10, and JOSS/arXiv manuscript files."""
+    import json
+
+    aud_p = ROOT / "results" / "audit" / "v813_katz_longitudinal_audit.json"
+    tbl_p = ROOT / "results" / "tables" / "longitudinal_v813_katz_paired_M199.csv"
+    fig_p = ROOT / "results" / "figures" / "fig10_v813_katz_autocorr_audit.png"
+    assert aud_p.exists() and tbl_p.exists() and fig_p.exists()
+
+    aud = json.loads(aud_p.read_text(encoding="utf-8"))
+    assert aud["n_surrogates_iaaft"] == 199
+    ar1 = aud["by_system"]["longitudinal_null_ar1_n150"]
+    epi = aud["by_system"]["longitudinal_epi_icu_usa"]
+    assert ar1["v813_katz_driven_sig_pairs"] == 0
+    assert ar1["v813_bh_fdr_05_count"] == 0
+    assert ar1["v813_min_q_bh"] > ar1["v812_min_q_bh"]
+    assert epi["v813_katz_driven_sig_pairs"] == 0
+    assert epi["v813_bh_fdr_05_count"] >= 6
+
+    df = pd.read_csv(tbl_p)
+    assert len(df) == 224
+    assert (ROOT / "paper" / "paper.md").exists()
+    assert (ROOT / "paper" / "paper.bib").exists()

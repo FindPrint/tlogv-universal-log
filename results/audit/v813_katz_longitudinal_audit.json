@@ -1,0 +1,133 @@
+{
+  "version_compared": [
+    "v8.12.0",
+    "v8.13.0"
+  ],
+  "n_surrogates_iaaft": 199,
+  "alpha_fwer_intra_pair": 0.03,
+  "acf1_auto_exclusion_threshold": 0.5,
+  "elapsed_seconds": 731.44,
+  "by_system": {
+    "longitudinal_climate_earth_system": {
+      "n_pairs": 56,
+      "n_katz_auto_excluded": 9,
+      "pct_katz_auto_excluded": 16.1,
+      "v812_maxT_sig_count": 2,
+      "v812_maxT_sig_rate": 0.0357,
+      "v813_maxT_sig_count": 2,
+      "v813_maxT_sig_rate": 0.0357,
+      "v812_canon_maxT_sig": 1,
+      "v813_canon_maxT_sig": 1,
+      "v812_bh_fdr_05_count": 0,
+      "v813_bh_fdr_05_count": 0,
+      "v812_min_q_bh": 0.56,
+      "v813_min_q_bh": 0.56,
+      "v812_katz_driven_sig_pairs": 0,
+      "v813_katz_driven_sig_pairs": 0,
+      "v813_bh_confirmed_pairs": []
+    },
+    "longitudinal_eeg_neurophysiology": {
+      "n_pairs": 56,
+      "n_katz_auto_excluded": 8,
+      "pct_katz_auto_excluded": 14.3,
+      "v812_maxT_sig_count": 8,
+      "v812_maxT_sig_rate": 0.1429,
+      "v813_maxT_sig_count": 8,
+      "v813_maxT_sig_rate": 0.1429,
+      "v812_canon_maxT_sig": 0,
+      "v813_canon_maxT_sig": 0,
+      "v812_bh_fdr_05_count": 0,
+      "v813_bh_fdr_05_count": 0,
+      "v812_min_q_bh": 0.07,
+      "v813_min_q_bh": 0.07,
+      "v812_katz_driven_sig_pairs": 5,
+      "v813_katz_driven_sig_pairs": 5,
+      "v813_bh_confirmed_pairs": []
+    },
+    "longitudinal_epi_icu_usa": {
+      "n_pairs": 56,
+      "n_katz_auto_excluded": 7,
+      "pct_katz_auto_excluded": 12.5,
+      "v812_maxT_sig_count": 16,
+      "v812_maxT_sig_rate": 0.2857,
+      "v813_maxT_sig_count": 15,
+      "v813_maxT_sig_rate": 0.2679,
+      "v812_canon_maxT_sig": 3,
+      "v813_canon_maxT_sig": 2,
+      "v812_bh_fdr_05_count": 7,
+      "v813_bh_fdr_05_count": 6,
+      "v812_min_q_bh": 0.04,
+      "v813_min_q_bh": 0.0467,
+      "v812_katz_driven_sig_pairs": 2,
+      "v813_katz_driven_sig_pairs": 0,
+      "v813_bh_confirmed_pairs": [
+        {
+          "control": "week_index",
+          "target": "icu_patients_per_million",
+          "p_maxT": 0.005,
+          "q_bh": 0.0467,
+          "driver": "Sevcik",
+          "folding_risk": false
+        },
+        {
+          "control": "new_cases_per_million",
+          "target": "icu_to_hosp_severity_ratio",
+          "p_maxT": 0.005,
+          "q_bh": 0.0467,
+          "driver": "PCA_Participation",
+          "folding_risk": true
+        },
+        {
+          "control": "hosp_patients_per_million",
+          "target": "new_cases_per_million",
+          "p_maxT": 0.005,
+          "q_bh": 0.0467,
+          "driver": "PCA_Participation",
+          "folding_risk": true
+        },
+        {
+          "control": "new_deaths_per_million",
+          "target": "week_index",
+          "p_maxT": 0.005,
+          "q_bh": 0.0467,
+          "driver": "BoxCounting",
+          "folding_risk": true
+        },
+        {
+          "control": "icu_to_hosp_severity_ratio",
+          "target": "week_index",
+          "p_maxT": 0.005,
+          "q_bh": 0.0467,
+          "driver": "GrassbergerProcaccia",
+          "folding_risk": false
+        },
+        {
+          "control": "case_fatality_ratio_proxy",
+          "target": "week_index",
+          "p_maxT": 0.005,
+          "q_bh": 0.0467,
+          "driver": "CorrelationD2",
+          "folding_risk": true
+        }
+      ]
+    },
+    "longitudinal_null_ar1_n150": {
+      "n_pairs": 56,
+      "n_katz_auto_excluded": 7,
+      "pct_katz_auto_excluded": 12.5,
+      "v812_maxT_sig_count": 5,
+      "v812_maxT_sig_rate": 0.0893,
+      "v813_maxT_sig_count": 5,
+      "v813_maxT_sig_rate": 0.0893,
+      "v812_canon_maxT_sig": 2,
+      "v813_canon_maxT_sig": 2,
+      "v812_bh_fdr_05_count": 0,
+      "v813_bh_fdr_05_count": 0,
+      "v812_min_q_bh": 0.14,
+      "v813_min_q_bh": 0.28,
+      "v812_katz_driven_sig_pairs": 2,
+      "v813_katz_driven_sig_pairs": 0,
+      "v813_bh_confirmed_pairs": []
+    }
+  }
+}

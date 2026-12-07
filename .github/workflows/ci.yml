@@ -1,4 +1,4 @@
-name: TLogV & UNIVERSAL_LOG v8.12.0 Scientific Integrity CI
+name: TLogV & UNIVERSAL_LOG v8.13.0 Scientific Integrity CI
 
 on:
   push:
@@ -22,13 +22,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt flake8
           pip install --no-deps -e .
-      - name: Verify root v8.12.0 monolith is byte-for-byte in sync with src/universal_log/
+      - name: Verify root v8.13.0 monolith is byte-for-byte in sync with src/universal_log/
         run: python scripts/build_monolith.py --check
       - name: Lint project packages, scripts, and tests
         run: flake8 src/ scripts/ tests/
-      - name: Run physics, combinatorics, SHA-256, contract & v8.12.0 parity test suite (bare pytest)
+      - name: Run physics, combinatorics, SHA-256, contract & v8.13.0 parity test suite (bare pytest)
         run: pytest -v tests/
-      - name: Run 118-check regression self-test on modular universal_log package
+      - name: Run 120-check regression self-test on modular universal_log package
         run: python -m universal_log --self-test
-      - name: Run 118-check regression self-test on synchronized root v8.12.0 monolith
-        run: python Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py --self-test
+      - name: Run 120-check regression self-test on synchronized root v8.13.0 monolith
+        run: python Universal-Log-V8-13-0-Agents-Monolith-tension-grammar.py --self-test

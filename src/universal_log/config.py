@@ -17,8 +17,8 @@ import math
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List
 
-VERSION = "v8.12.0-universal-agents"
-VERSION_MASTER = "v8.12.0-universal-agents-holographic-falsification"
+VERSION = "v8.13.0-universal-agents"
+VERSION_MASTER = "v8.13.0-universal-agents-holographic-falsification"
 RANDOM_SEED = 42
 
 # Mathematical constants retained solely for optional harmonic ablation tests (P4).

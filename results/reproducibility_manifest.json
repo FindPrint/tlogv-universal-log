@@ -50,7 +50,9 @@
     "scripts/05_run_v11_hardening.py": "9a77c7714caee218ae1c05352f39b174a5b786d508cc63e302f61f7a2b0f397a",
     "scripts/06_run_longitudinal_v812.py": "03ff3b83c7c55750c4af4590e9682bb0a69170c371758aee82b63fff05e30dde",
     "scripts/07_generate_longitudinal_figure.py": "5ec66a466ca1e6db7b0f3f37b48011ce75358b53ce8fb93a3c801af441964a5a",
-    "scripts/build_monolith.py": "3c56c1bb5e74df3e28275e974c6606b649564290fce88af07d2e19ab1c90600a",
+    "scripts/08_run_v813_katz_audit.py": "42a17dfbaba1f477f93af052de949c97a17af8be8e4649069871a0ec1db767e9",
+    "scripts/09_generate_v813_figure.py": "da2d5884d2ae41156389a02c771c41074412dfdb812097c861b76fc023ec6e4c",
+    "scripts/build_monolith.py": "7454eef3a573920c6a3090881e24735bdf9e6b782e10d70bf5f8be8f621a5ade",
     "scripts/run_all.py": "14eb0b98ef3526e5799f6f9040091061ea02c20f0f764176b63192a5cd16680e"
   },
   "datasets_sha256": {
@@ -96,38 +98,8 @@
     "results/tables/master_layerB_mv_ablation.csv": "0d6e78000fd7295b9af56d54ce5e44aa79b8d829d7841de021307e40e22049a8",
     "results/tables/master_layerC_contextual_grammar.csv": "220081a105b6672665847cb1a09af2f858d4ab55e8467fa44df16ac6cc784d33"
   },
-  "updated_utc": "2026-12-06T18:28:32Z",
-  "study_version": "1.2.0",
-  "engine_v8120_monolith": {
-    "filename": "Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py",
-    "size_bytes": 672815,
-    "sha256": "efc80df5b9b9c04d3c06de91454f5a3020a897700188b697ed27d54670ee8c0d"
-  },
-  "universal_log_v8120_modules_sha256": {
-    "src/universal_log/__init__.py": "0a9c5b096d7246414c4aea8bb44b35be15ca3c356ea2a2d07ba023346b6cbd8c",
-    "src/universal_log/__main__.py": "534dfa9d404ffa61e816204fd71c3cb639a9142bb8db19921ef2881f5c58e71d",
-    "src/universal_log/agents.py": "30522b9da5ac70a00b4ed5bbb30001df2ab258562e02fba79b91847d34ca3ad6",
-    "src/universal_log/benchmarks.py": "45f64316b829113ba7330776d5398b952aacb797f3afcb6b9db718344d99aebd",
-    "src/universal_log/calibration.py": "dfd5184184a9d6ffe4f4d93776015e6dd48e8d85ad67835ff33abde9186d6ce4",
-    "src/universal_log/cli.py": "b6a69fac6962765fd4c8577435350ad9c3bf63f849445802b72aaf5d8db0dc3d",
-    "src/universal_log/config.py": "c127af76b20d6b45efe2577931c199ed5fb61bec6caf808622981fa9bce5f2be",
-    "src/universal_log/convergence.py": "7eda305ffed54e16382c6a8f0bfd06fcacea3336b9c1016989da5c854cf1848a",
-    "src/universal_log/data.py": "56528971e56dfdd0ad4b0631a9404aabca3fb328fb9b284b0f829bff74578e7c",
-    "src/universal_log/detection.py": "4cb19ed726a243adb34a6266641e9a17dfa1f1fa31f1cebb46fcecbf4e4e46b5",
-    "src/universal_log/diagnostics.py": "e301c71ba3e7f86c3c592b43bc012dcd52d3284b454a16ae0d5b1718b5bc371e",
-    "src/universal_log/estimators.py": "fefd59404419264ee312906775159c3d38e5a7df33aeb530ba55d62b7c228a9b",
-    "src/universal_log/falsification.py": "154705d4744d5dc2b203074f624f3040896bebb8e3096364bea135cbe8a7af5c",
-    "src/universal_log/holographic.py": "6a5844034d7d8e09b51d3b74ad7d9412b4414770532146ee6a2ee5c36994e9e5",
-    "src/universal_log/levels.py": "8df889a638605af53f671d4c87dab069287b43c3f5a4331680cdc668236e1d98",
-    "src/universal_log/pipeline.py": "bca2266ae8de464e98a8618b7c13daa167e7d7a6550e61c3a5dd91f3760929a6",
-    "src/universal_log/prediction.py": "d2a348066c4aca848c5fa135a45bedbe1c2990000b69579f0b90d17ee64956e1",
-    "src/universal_log/regression.py": "8efc18672980bcb82ac3ee6f54e4ca96ef3b49dd74e149340f0fcf5bbe2077bc",
-    "src/universal_log/report_html.py": "359aae7b60436326fd8d3235bc03528de51bed27d26024bd539b3a15e093a07a",
-    "src/universal_log/roles.py": "418c576609ae7e8c1d32dd0ee09282e300ff02be195f3043c449850892395fd8",
-    "src/universal_log/sensitivity.py": "a52f359548df3b29a1c27c7504614d50ea0fd8c37d6d1a4c85af2bfaea3a79e8",
-    "src/universal_log/stats.py": "863ccf80374312de1c9146f3a242f399ec5f7b7daee5d09333afdfbbc7583154",
-    "src/universal_log/tension_grammar.py": "1943cfed6287dce842b0a9972c7274e146a1577b3187e6a6a2dcbad58471dcb5"
-  },
+  "updated_utc": "2026-12-07T23:03:36Z",
+  "study_version": "1.3.0",
   "tables_sha256": {
     "results/tables/cancer_tcga_brca_ablation_add_context_transitions.csv": "84f427c3482c833ec28c82bbd374ced5dc1c63a78dc75db5692ad3c61fa1c179",
     "results/tables/cancer_tcga_brca_ablation_add_role_unlocks.csv": "50e6a0fc6727f7a4fbd4d6c6c9904de325a6b971182d4df6fc0e59fd2ec32297",
@@ -198,6 +170,7 @@
     "results/tables/longitudinal_v812_layerA_rotation.csv": "7e7735ed8898c9994bd8c2b4ebcecac2ba9538b921cea48281a15867c1a9db99",
     "results/tables/longitudinal_v812_layerB_multivariate_ablation.csv": "0ce24eb959f5d611c358d3d4882525f1509873d9f2a3979b8c2b987e81b13655",
     "results/tables/longitudinal_v812_layerC_maxT_M199.csv": "dc47cc7463cd4238333ee05e01df22e142abc6359f94440535a4a889335dd043",
+    "results/tables/longitudinal_v813_katz_paired_M199.csv": "bc2b960dda9225d25c33baed5a3668d5cb0823c4c9695d383d3dd40ccc0028bd",
     "results/tables/master_ablation_add_context_transitions.csv": "e2d36c5fdd749b895ac781c65bd806ea15f2fcbb988eed2dfbaf57d166e6dfdd",
     "results/tables/master_ablation_add_role_unlocks.csv": "4c2e4f9ea392c49941dcd35cf0c31273ee823756a3f2d37f020aecbd08635adc",
     "results/tables/master_ablation_remove_pmaxt_fwer.csv": "856ab2a61855a98b90a140be3ae28f1b8eee2dca3429f42e6ad47dae06217507",
@@ -222,7 +195,8 @@
     "results/audit/longitudinal_v812_summary.json": "1fda70e9b36700bdbe96fd682aeabfc917d32f42da89ae6e383f5b2a9207182e",
     "results/audit/scientific_audit_summary.json": "39600b658bfd5a68619c46d6c786722f86a5b658288b92284ce2f75957f2ae40",
     "results/audit/v11_hardening_summary.json": "ec2731e4bc4d0e27a61ffe8c7af586f0849b9af9bce2f6d9af90eb2cb5965ebe",
-    "results/audit/v812_comparative_validation.json": "9758e8fbc7693d7cc687eabb2cede44b585135b261692ca4efdd70e34655a64a"
+    "results/audit/v812_comparative_validation.json": "9758e8fbc7693d7cc687eabb2cede44b585135b261692ca4efdd70e34655a64a",
+    "results/audit/v813_katz_longitudinal_audit.json": "c8f063d7ea2012d2862d3f95dba3a91f0204a1397f8739c49dcd5fb82ba6082b"
   },
   "figures_sha256": {
     "results/figures/fig01_physics_validation_ising.png": "aac1d5890fd79550e33cc4c45248f0e0edadd0fb0bb5de10787f59244e525630",
@@ -233,6 +207,41 @@
     "results/figures/fig06_cancer_clinical_and_audit.png": "2997fa03b46760960d9e41de9b6d20fa81a397670395688edd7a993818eab8fe",
     "results/figures/fig07_multivariate_ablation_drift.png": "656ab08ef2f6c1f8df3c26a74fd9f66544496e8df0e50ce66f067b0cb2bb6e0b",
     "results/figures/fig08_v11_hardening_audit.png": "83d68cab0391fc85c636e2a527411794a3682784b187c1c6898ac9824aa3c76c",
-    "results/figures/fig09_v812_longitudinal_benchmark.png": "9ca5b564219f775a70fe60617132faad697ccfee2d887ac882db529e31bd4246"
+    "results/figures/fig09_v812_longitudinal_benchmark.png": "9ca5b564219f775a70fe60617132faad697ccfee2d887ac882db529e31bd4246",
+    "results/figures/fig10_v813_katz_autocorr_audit.png": "e27476f25d0a99f3fc170e981e22a337d0781bc5addda79989da65192781d5eb"
+  },
+  "engine_v8130_monolith": {
+    "filename": "Universal-Log-V8-13-0-Agents-Monolith-tension-grammar.py",
+    "size_bytes": 677565,
+    "sha256": "1b32d97b0a13231465390fb9dcb0f7408364d3f22809a0a71777dc3febb1e54a"
+  },
+  "universal_log_v8130_modules_sha256": {
+    "src/universal_log/__init__.py": "2029630bc8f67998496473174611380b8e14e0a929d8a7edb74abce06413788d",
+    "src/universal_log/__main__.py": "534dfa9d404ffa61e816204fd71c3cb639a9142bb8db19921ef2881f5c58e71d",
+    "src/universal_log/agents.py": "3694946e94699df8f3414b6ed50735658b9527385d46df29711173acc2a8c0ad",
+    "src/universal_log/benchmarks.py": "45f64316b829113ba7330776d5398b952aacb797f3afcb6b9db718344d99aebd",
+    "src/universal_log/calibration.py": "dfd5184184a9d6ffe4f4d93776015e6dd48e8d85ad67835ff33abde9186d6ce4",
+    "src/universal_log/cli.py": "985179c1cf31bcf40e20663285a664e579a8a64472b589f7fa42cecbcf56ce2b",
+    "src/universal_log/config.py": "c1e16f7c038bc138683aa33c324e0954fc6d123cf59f426730e67b598c6390e1",
+    "src/universal_log/convergence.py": "7eda305ffed54e16382c6a8f0bfd06fcacea3336b9c1016989da5c854cf1848a",
+    "src/universal_log/data.py": "56528971e56dfdd0ad4b0631a9404aabca3fb328fb9b284b0f829bff74578e7c",
+    "src/universal_log/detection.py": "4cb19ed726a243adb34a6266641e9a17dfa1f1fa31f1cebb46fcecbf4e4e46b5",
+    "src/universal_log/diagnostics.py": "e301c71ba3e7f86c3c592b43bc012dcd52d3284b454a16ae0d5b1718b5bc371e",
+    "src/universal_log/estimators.py": "fefd59404419264ee312906775159c3d38e5a7df33aeb530ba55d62b7c228a9b",
+    "src/universal_log/falsification.py": "154705d4744d5dc2b203074f624f3040896bebb8e3096364bea135cbe8a7af5c",
+    "src/universal_log/holographic.py": "6a5844034d7d8e09b51d3b74ad7d9412b4414770532146ee6a2ee5c36994e9e5",
+    "src/universal_log/levels.py": "8df889a638605af53f671d4c87dab069287b43c3f5a4331680cdc668236e1d98",
+    "src/universal_log/pipeline.py": "bca2266ae8de464e98a8618b7c13daa167e7d7a6550e61c3a5dd91f3760929a6",
+    "src/universal_log/prediction.py": "d2a348066c4aca848c5fa135a45bedbe1c2990000b69579f0b90d17ee64956e1",
+    "src/universal_log/regression.py": "5754e999307c09cf2ce0ac31db12256461655ec05e3363c5c7390ab36dafc0f4",
+    "src/universal_log/report_html.py": "359aae7b60436326fd8d3235bc03528de51bed27d26024bd539b3a15e093a07a",
+    "src/universal_log/roles.py": "418c576609ae7e8c1d32dd0ee09282e300ff02be195f3043c449850892395fd8",
+    "src/universal_log/sensitivity.py": "a52f359548df3b29a1c27c7504614d50ea0fd8c37d6d1a4c85af2bfaea3a79e8",
+    "src/universal_log/stats.py": "863ccf80374312de1c9146f3a242f399ec5f7b7daee5d09333afdfbbc7583154",
+    "src/universal_log/tension_grammar.py": "5a4413f79620067d226c493629e0825dae580901cbe1c48d79c682fd4cb6ce29"
+  },
+  "paper_sha256": {
+    "paper/paper.bib": "195b89c1fbb535060299918d878398920940e7877a829f8aab0c36f0e34a2904",
+    "paper/paper.md": "65f0315be77a89158b354de432c716126854de76b53927ce0ff909434e05c527"
   }
 }

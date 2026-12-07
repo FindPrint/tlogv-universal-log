@@ -1,8 +1,8 @@
-"""UNIVERSAL_LOG v8.12.0 — Modular Domain-Agnostic Regime-Transition & Holographic Falsification Engine.
+"""UNIVERSAL_LOG v8.13.0 — Modular Domain-Agnostic Regime-Transition & Holographic Falsification Engine.
 
-This package is the canonical modular source of truth for UNIVERSAL_LOG v8.12.0.
+This package is the canonical modular source of truth for UNIVERSAL_LOG v8.13.0.
 The synchronized standalone single-file monolith at the project root
-(``Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py``) is deterministically
+(``Universal-Log-V8-13-0-Agents-Monolith-tension-grammar.py``) is deterministically
 compiled from these exact modules via ``scripts/build_monolith.py``.
 """
 

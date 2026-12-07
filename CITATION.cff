@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-title: "TLogV & UNIVERSAL_LOG v8.12.0: Reproducible Multi-Domain Audit, Modular Engine & Real Longitudinal Benchmark"
+title: "TLogV & UNIVERSAL_LOG v8.13.0: Reproducible Multi-Domain Audit, Modular Engine & Real Longitudinal Benchmark"
 message: "If you use this software, benchmark datasets, or audit methodology, please cite this repository."
 type: software
 authors:
   - family-names: Drasse-Ménard
     given-names: Zackary
     affiliation: FindPrint
-version: "1.2.0"
-date-released: "2026-12-06"
+version: "1.3.0"
+date-released: "2026-12-07"
 license: MIT
 keywords:
   - regime-transition-detection

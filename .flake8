@@ -11,5 +11,5 @@ exclude =
     .pytest_cache,
     Universal-Log-V8-11-3-Agents-Monolith-tension-grammar.py,
     Universal-Log-V8-11-3-Agents-Monolith-tension-grammar-1.py,
-    Universal-Log-V8-12-0-Agents-Monolith-tension-grammar.py,
+    Universal-Log-V8-13-0-Agents-Monolith-tension-grammar.py,
     contextual_tension_grammar.py

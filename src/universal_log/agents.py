@@ -92,6 +92,8 @@ class HolographicVector:
     M_maxT_obs: Optional[float] = None
     M_maxT_null95: Optional[float] = None
     maxT_driver_agent: Optional[str] = None
+    maxT_boundary_excluded_agents: Optional[List[str]] = None
+    lag1_autocorr: Optional[float] = None
     n_input: int = 0
     n_dropped_nonfinite: int = 0
     nan_policy: str = "compact_finite"
@@ -1216,17 +1218,38 @@ def compute_maxT_global_pvalue(
     n_surrogates_requested: Optional[int] = None,
     n_surrogates_generated: Optional[int] = None,
     alpha: float = 0.03,
-    exclude_boundary_sensitive: bool = False,
+    exclude_boundary_sensitive: Optional[bool] = None,
+    auto_exclude_boundary_acf_threshold: float = 0.50,
 ) -> Dict[str, Any]:
     """
-    v8.10.2 : MaxT symétrique avec préservation stricte de l'appariement
-    inter-substituts par intersection des indices valides.
+    v8.13.0 : MaxT symétrique avec préservation stricte de l'appariement
+    inter-substituts par intersection des indices valides, et exclusion
+    automatique des agents sensibles aux bords IAAFT (``Katz``) lorsque
+    ``|Autocorr1| > auto_exclude_boundary_acf_threshold`` (défaut 0.50).
     """
+    ac_res = results.get("Autocorr1")
+    obs_lag1_acf = (
+        float(ac_res.value)
+        if (ac_res is not None and math.isfinite(float(ac_res.value)))
+        else float("nan")
+    )
+    if exclude_boundary_sensitive is None:
+        auto_triggered = bool(
+            math.isfinite(obs_lag1_acf)
+            and abs(obs_lag1_acf) > float(auto_exclude_boundary_acf_threshold)
+        )
+        eff_exclude_boundary = auto_triggered
+    else:
+        auto_triggered = False
+        eff_exclude_boundary = bool(exclude_boundary_sensitive)
+
+    excluded_boundary: List[str] = []
     candidates: Dict[str, Dict[int, float]] = {}
     for nm, ag in agents.items():
         if not ag.contract.iaaft_calibratable:
             continue
-        if exclude_boundary_sensitive and ag.contract.iaaft_boundary_sensitive:
+        if eff_exclude_boundary and ag.contract.iaaft_boundary_sensitive:
+            excluded_boundary.append(nm)
             continue
         r = results.get(nm)
         if (
@@ -1322,7 +1345,11 @@ def compute_maxT_global_pvalue(
         "agents_excluded_non_calibratable": [nm for nm, ag in agents.items() if not ag.contract.iaaft_calibratable],
         "agents_iaaft_invariant_marginal": [nm for nm, ag in agents.items() if ag.contract.iaaft_invariant_marginal],
         "agents_iaaft_boundary_sensitive": [nm for nm, ag in agents.items() if ag.contract.iaaft_boundary_sensitive],
-        "exclude_boundary_sensitive": bool(exclude_boundary_sensitive),
+        "exclude_boundary_sensitive": bool(eff_exclude_boundary),
+        "auto_boundary_exclusion_triggered": bool(auto_triggered),
+        "auto_exclude_boundary_acf_threshold": float(auto_exclude_boundary_acf_threshold),
+        "observed_lag1_autocorr": obs_lag1_acf if math.isfinite(obs_lag1_acf) else None,
+        "agents_excluded_boundary_sensitive": sorted(excluded_boundary),
         "agents_excluded_insufficient": [nm for nm in agents if nm not in candidates],
     }
 
@@ -1427,6 +1454,8 @@ class MultiAgentOrchestrator:
         tau_strategy: str = "fixed",
         tau: Optional[int] = None,
         alpha: float = 0.03,
+        exclude_boundary_sensitive: Optional[bool] = None,
+        auto_exclude_boundary_acf_threshold: float = 0.50,
     ) -> HolographicVector:
         arr_raw = np.asarray(series, dtype=np.float64).ravel()
         arr_fin = arr_raw[np.isfinite(arr_raw)]
@@ -1510,7 +1539,30 @@ class MultiAgentOrchestrator:
             else:
                 sig = "SATURATED"
 
-        maxt_info = compute_maxT_global_pvalue(results, self.agents, n_surrogates_requested=len(surr_ctxs), n_surrogates_generated=len(surr_ctxs), alpha=0.03) if surr_ctxs else {}
+        eff_excl_arg = (
+            False
+            if (exclude_boundary_sensitive is None and surrogate_mode != "iaaft")
+            else exclude_boundary_sensitive
+        )
+        maxt_info = (
+            compute_maxT_global_pvalue(
+                results,
+                self.agents,
+                n_surrogates_requested=len(surr_ctxs),
+                n_surrogates_generated=len(surr_ctxs),
+                alpha=float(alpha),
+                exclude_boundary_sensitive=eff_excl_arg,
+                auto_exclude_boundary_acf_threshold=float(auto_exclude_boundary_acf_threshold),
+            )
+            if surr_ctxs
+            else {}
+        )
+        ac_res_hv = results.get("Autocorr1")
+        lag1_val = (
+            float(ac_res_hv.value)
+            if (ac_res_hv is not None and math.isfinite(float(ac_res_hv.value)))
+            else None
+        )
         return HolographicVector(
             n_points=ctx.n,
             d_sat=d_sat,
@@ -1529,6 +1581,8 @@ class MultiAgentOrchestrator:
             M_maxT_obs=maxt_info.get("M_observed"),
             M_maxT_null95=maxt_info.get("M_null_95"),
             maxT_driver_agent=maxt_info.get("driver_agent"),
+            maxT_boundary_excluded_agents=maxt_info.get("agents_excluded_boundary_sensitive"),
+            lag1_autocorr=lag1_val,
             n_input=ctx.n_input,
             n_dropped_nonfinite=ctx.n_dropped_nonfinite,
             nan_policy=ctx.nan_policy,

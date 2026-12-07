@@ -34,7 +34,7 @@
     "src/tlogv_study/data_cancers.py": "905ff2003583dd61007e48320f0f19c86b72eee58e2f9116db448fbf85be4c78",
     "src/tlogv_study/data_ising_classical.py": "7165f0791c4e2095eebd3316b45cedb33bbb0d93a417bdbf0e6d62a466deb786",
     "src/tlogv_study/data_ising_quantum.py": "27cfcfec686f5d38da937f5cc784d5068139ca64e7d9fcc0749cf8df087ca936",
-    "src/tlogv_study/data_longitudinal.py": "846cbb874c566e780f9210abe73339367daae59d8f775ee8c976b6e5f544f7b4",
+    "src/tlogv_study/data_longitudinal.py": "a0560c59b39af5581ed57c7aa7072031505f152dcb55c5a1e8811c7ca56f9366",
     "src/tlogv_study/data_null.py": "1a212d7d3d5872b118057a6994ea22b18e6bcd1388c0c049f20060374111583c",
     "src/tlogv_study/figures.py": "85a54c0739476cd7e609ea75647c191af5a81ce2038130a2b3698400f5af66fc",
     "src/tlogv_study/hardening_v11.py": "337c69fd83f33d1e1a3d6e79128bed1be3d380f775d7ec93fec5e9b88a47d29f",

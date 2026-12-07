@@ -223,7 +223,8 @@ def test_longitudinal_v812_datasets_and_audit_integrity() -> None:
     man = json.loads(man_path.read_text(encoding="utf-8"))
     assert len(man["systems"]) == 4
     for sys_name, info in man["systems"].items():
-        csv_p = ROOT / info["processed_csv"]
+        assert "\\" not in info["processed_csv"], f"Non-POSIX path in manifest: {info['processed_csv']}"
+        csv_p = ROOT / info["processed_csv"].replace("\\", "/")
         assert csv_p.exists()
         assert hashlib.sha256(csv_p.read_bytes()).hexdigest() == info["processed_sha256"]
         df = pd.read_csv(csv_p)

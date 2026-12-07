@@ -122,7 +122,7 @@ def _download_cached(url: str, dest: Path, force: bool = False) -> Dict[str, Any
             data = resp.read()
         dest.write_bytes(data)
     return {
-        "file": str(dest.relative_to(DATA_RAW_DIR.parent)),
+        "file": dest.relative_to(DATA_RAW_DIR.parent).as_posix(),
         "url": url,
         "bytes": int(dest.stat().st_size),
         "sha256": _sha256_file(dest),
@@ -344,7 +344,7 @@ def build_epi_icu_usa(force_download: bool = False) -> Tuple[pd.DataFrame, pd.Da
                         writer.writerow({k: row.get(k, "") for k in keep_cols})
 
     src_info = {
-        "file": str(dest.relative_to(DATA_RAW_DIR.parent)),
+        "file": dest.relative_to(DATA_RAW_DIR.parent).as_posix(),
         "url": url,
         "filter": "country == 'United States'",
         "bytes": int(dest.stat().st_size),
@@ -460,9 +460,9 @@ def build_all_longitudinal_datasets(force_download: bool = False) -> Dict[str, A
             "uncommon_fluxes": spec["uncommon"],
             "n_rows": int(len(df_main)),
             "n_cols": int(df_main.shape[1]),
-            "processed_csv": str(p_main.relative_to(DATA_PROCESSED_DIR.parent.parent)),
+            "processed_csv": p_main.relative_to(DATA_PROCESSED_DIR.parent.parent).as_posix(),
             "processed_sha256": _sha256_file(p_main),
-            "diagnostics_csv": str(p_diag.relative_to(DATA_PROCESSED_DIR.parent.parent)),
+            "diagnostics_csv": p_diag.relative_to(DATA_PROCESSED_DIR.parent.parent).as_posix(),
             "raw_sources": sources,
         }
         print(

@@ -24,6 +24,11 @@ dev = [
     "flake8>=7.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/FindPrint/tlogv-universal-log"
+Repository = "https://github.com/FindPrint/tlogv-universal-log"
+Issues = "https://github.com/FindPrint/tlogv-universal-log/issues"
+
 [project.scripts]
 universal-log = "universal_log.cli:main"
 

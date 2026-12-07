@@ -43,8 +43,8 @@ def test_frozen_v8113_baseline_untouched() -> None:
     assert sha == FROZEN_V8113_SHA256
 
 
-def test_root_v8120_monolith_synchronized_byte_for_byte() -> None:
-    """Root v8.12.0 monolith matches deterministic compilation of src/universal_log/."""
+def test_root_monolith_synchronized_byte_for_byte() -> None:
+    """Root v8.13.0 monolith matches deterministic compilation of src/universal_log/."""
     bm = _load_module_from_path(BUILD_MONOLITH_SCRIPT, "_build_monolith_test_mod")
     assert bm.OUTPUT_MONOLITH.exists()
     compiled_text, mod_hashes = bm.compile_monolith_text()
